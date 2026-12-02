@@ -20,6 +20,7 @@ For Cloudflare Pages, the repository root is the build output directory (`.`); n
 
 The Spotify artist link appears in `index.html`. The social preview is `assets/social-preview.png`; its editable source is `assets/social-preview.svg`.
 The Atlanta image and cover artwork in `assets/` are web-sized copies of Isaiah Yoon's supplied images.
+When changing `styles.css`, update its version query in `index.html` so returning visitors receive the new styles instead of a cached copy.
 
 ## Rights
 
