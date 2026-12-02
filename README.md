@@ -1,0 +1,26 @@
+# Pyro Lazuli
+
+The official artist website for Pyro Lazuli, with a direct link to Spotify and contact information for Isaiah Yoon.
+
+## Run locally
+
+This is a static site with no build step or dependencies. Serve the repository root with any static file server, for example:
+
+```sh
+python3 -m http.server 8000
+```
+
+Visit `http://localhost:8000`.
+
+## Publishing
+
+Publish the repository root to a static hosting provider and connect `pyrolazuli.com` through that provider's domain and DNS settings. The canonical URL and social preview metadata already point to `https://pyrolazuli.com/`; they will work publicly once the site and domain are live.
+
+For Cloudflare Pages, the repository root is the build output directory (`.`); no build is needed. A Git-connected deployment requires the site files to be committed and pushed first. See Cloudflare's [static HTML](https://developers.cloudflare.com/pages/framework-guides/deploy-anything/) and [custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/) documentation for setup.
+
+The Spotify artist link appears in `index.html`. The social preview is `assets/social-preview.png`; its editable source is `assets/social-preview.svg`.
+The Atlanta image and cover artwork in `assets/` are web-sized copies of Isaiah Yoon's supplied images.
+
+## Rights
+
+Copyright (c) 2026 Isaiah Yoon. All rights reserved. See [LICENSE](LICENSE).
