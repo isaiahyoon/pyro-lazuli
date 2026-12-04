@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#101d32">
     <meta name="description" content="Explore albums, EPs, and singles by Pyro Lazuli.">
-    <link rel="canonical" href="https://pyrolazuli.com/catalog.html">
+    <link rel="canonical" href="https://pyrolazuli.com/catalog/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Pyro Lazuli">
     <meta property="og:title" content="Catalog | Pyro Lazuli">
     <meta property="og:description" content="Explore albums, EPs, and singles by Pyro Lazuli.">
-    <meta property="og:url" content="https://pyrolazuli.com/catalog.html">
+    <meta property="og:url" content="https://pyrolazuli.com/catalog/">
     <meta property="og:image" content="https://pyrolazuli.com/assets/social-preview.png?v=5dc12ac0">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
@@ -21,8 +21,8 @@
     <meta name="twitter:description" content="Explore albums, EPs, and singles by Pyro Lazuli.">
     <meta name="twitter:image" content="https://pyrolazuli.com/assets/social-preview.png?v=5dc12ac0">
     <meta name="twitter:image:alt" content="Isaiah Yoon in a dark suit, surrounded by fiery gold and blue light ribbons above the Atlanta skyline.">
-    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="styles.css?v=20261204-4">
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css?v=20261204-7">
     <title>Catalog | Pyro Lazuli</title>
     <script defer src="https://cloud.umami.is/script.js" data-website-id="68d9c99a-dcac-4d07-8fb2-a168ff570c01"></script>
   </head>
@@ -30,11 +30,11 @@
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="page-shell">
       <header class="site-header">
-        <a class="wordmark" href="index.html" aria-label="Pyro Lazuli home">PYRO <span>LAZULI</span></a>
+        <a class="wordmark" href="/" aria-label="Pyro Lazuli home">PYRO <span>LAZULI</span></a>
         <nav aria-label="Main navigation">
-          <a href="catalog.html" aria-current="page">Catalog</a>
-          <a href="index.html#about">The artist</a>
-          <a href="index.html#contact">Contact</a>
+          <a href="/catalog/" aria-current="page">Catalog</a>
+          <a href="/artist/">The artist</a>
+          <a href="/contact/">Contact</a>
           <details class="listen-menu">
             <summary class="nav-listen">Listen <svg class="listen-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
             <div class="listen-menu-options">
@@ -62,9 +62,19 @@
             </div>
             <p>Albums, EPs, and singles by Pyro Lazuli.</p>
           </div>
-          <div class="releases">
-            <section class="release" aria-labelledby="album-tracklist">
-              <img class="release-art" src="assets/joseon-marine-corps.jpg" alt="Joseon Marine Corps cover art, showing a waterfront and a Korean pavilion at sunset." width="800" height="800" loading="lazy">
+          <div class="catalog-filters" hidden>
+            <span class="filter-label">Explore by</span>
+            <div class="filter-options" role="group" aria-label="Filter catalog by release type">
+              <button type="button" class="filter-button" data-filter="all" aria-pressed="true" aria-controls="catalog-releases">All releases</button>
+              <button type="button" class="filter-button" data-filter="album" aria-pressed="false" aria-controls="catalog-releases">Albums</button>
+              <button type="button" class="filter-button" data-filter="ep" aria-pressed="false" aria-controls="catalog-releases">EPs</button>
+              <button type="button" class="filter-button" data-filter="single" aria-pressed="false" aria-controls="catalog-releases">Singles</button>
+            </div>
+            <p class="filter-status" aria-live="polite">Showing: All releases</p>
+          </div>
+          <div class="releases" id="catalog-releases">
+            <section class="release" data-release-type="album" aria-labelledby="album-tracklist">
+              <img class="release-art" src="/assets/joseon-marine-corps.jpg" alt="Joseon Marine Corps cover art, showing a waterfront and a Korean pavilion at sunset." width="800" height="800" loading="lazy">
               <div class="tracklist">
                 <p class="release-type">Album / 10 tracks</p>
                 <h2 id="album-tracklist">Joseon Marine Corps</h2>
@@ -147,8 +157,8 @@
                 </ol>
               </div>
             </section>
-            <section class="release" aria-labelledby="musong-yun-ep-tracklist">
-              <img class="release-art" src="assets/musong-yun-ep.jpg" alt="무송 윤씨 대사성 파 cover art, showing a tree, two plush animals, and a city skyline." width="800" height="800" loading="lazy">
+            <section class="release" data-release-type="ep" aria-labelledby="musong-yun-ep-tracklist">
+              <img class="release-art" src="/assets/musong-yun-ep.jpg" alt="무송 윤씨 대사성 파 cover art, showing a tree, two plush animals, and a city skyline." width="800" height="800" loading="lazy">
               <div class="tracklist">
                 <p class="release-type">EP / 5 tracks</p>
                 <h2 id="musong-yun-ep-tracklist" lang="ko">무송 윤씨 대사성 파</h2>
@@ -196,8 +206,8 @@
                 </ol>
               </div>
             </section>
-            <section class="release" aria-labelledby="ep-tracklist">
-              <img class="release-art" src="assets/the-resurgence.jpg" alt="The Resurgence artwork, showing a flowering tree and a glowing city skyline." width="800" height="800" loading="lazy">
+            <section class="release" data-release-type="ep" aria-labelledby="ep-tracklist">
+              <img class="release-art" src="/assets/the-resurgence.jpg" alt="The Resurgence artwork, showing a flowering tree and a glowing city skyline." width="800" height="800" loading="lazy">
               <div class="tracklist">
                 <p class="release-type">EP / 3 tracks</p>
                 <h2 id="ep-tracklist">The Resurgence</h2>
@@ -231,12 +241,12 @@
                 </ol>
               </div>
             </section>
-            <section class="singles" aria-labelledby="singles-title">
+            <section class="singles" data-release-type="single" aria-labelledby="singles-title">
               <p class="release-type">More music</p>
               <h2 id="singles-title">Singles</h2>
               <div class="singles-grid">
                 <figure>
-                  <img class="release-art" src="assets/you-have-kept-me.jpg" alt="You Have Kept Me cover art, with a figure surrounded by flowing ribbons of light." width="800" height="800" loading="lazy">
+                  <img class="release-art" src="/assets/you-have-kept-me.jpg" alt="You Have Kept Me cover art, with a figure surrounded by flowing ribbons of light." width="800" height="800" loading="lazy">
                   <figcaption>
                     You Have Kept Me
                     <a class="single-listen" href="https://open.spotify.com/track/3QIJzPYCeUl4HDcbisdT5u?si=1bf028796e9748fb" target="_blank" rel="noopener noreferrer" aria-label="Listen to You Have Kept Me on Spotify (opens in a new tab)">Spotify <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -244,7 +254,7 @@
                   </figcaption>
                 </figure>
                 <figure>
-                  <img class="release-art" src="assets/harbor-blues.jpg" alt="Harbor Blues at the Crossroads cover art, depicting a harbor at sunset." width="800" height="800" loading="lazy">
+                  <img class="release-art" src="/assets/harbor-blues.jpg" alt="Harbor Blues at the Crossroads cover art, depicting a harbor at sunset." width="800" height="800" loading="lazy">
                   <figcaption>
                     Harbor Blues at the Crossroads
                     <a class="single-listen" href="https://open.spotify.com/track/6BSRcSQkca3rrOf18Tuh9Q?si=d6ce1a94f3694e6d" target="_blank" rel="noopener noreferrer" aria-label="Listen to Harbor Blues at the Crossroads on Spotify (opens in a new tab)">Spotify <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -252,7 +262,7 @@
                   </figcaption>
                 </figure>
                 <figure>
-                  <img class="release-art" src="assets/sanctuary-breathe.jpg" alt="Sanctuary (Breathe) cover art, showing a park and Atlanta skyline at sunset." width="800" height="800" loading="lazy">
+                  <img class="release-art" src="/assets/sanctuary-breathe.jpg" alt="Sanctuary (Breathe) cover art, showing a park and Atlanta skyline at sunset." width="800" height="800" loading="lazy">
                   <figcaption>
                     Sanctuary (Breathe) <span class="explicit-tag">Explicit</span>
                     <a class="single-listen" href="https://open.spotify.com/track/2VBaTKpMjuRFEeUMsX5q6e?si=46866a5b0f3a4967" target="_blank" rel="noopener noreferrer" aria-label="Listen to Sanctuary (Breathe) on Spotify (opens in a new tab)">Spotify <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -260,7 +270,7 @@
                   </figcaption>
                 </figure>
                 <figure>
-                  <img class="release-art" src="assets/triple-entendre-atlanta.jpg" alt="Triple Entendre (Down Bad) Atlanta Edition cover art, showing an airplane wing over Atlanta at sunset." width="800" height="800" loading="lazy">
+                  <img class="release-art" src="/assets/triple-entendre-atlanta.jpg" alt="Triple Entendre (Down Bad) Atlanta Edition cover art, showing an airplane wing over Atlanta at sunset." width="800" height="800" loading="lazy">
                   <figcaption>
                     Triple Entendre (Down Bad) [Atlanta Edition] <span class="explicit-tag">Explicit</span>
                     <a class="single-listen" href="https://open.spotify.com/track/14kbU7jALgWMMBS2RpB4mV?si=a538390fbac349d3" target="_blank" rel="noopener noreferrer" aria-label="Listen to Triple Entendre (Down Bad) Atlanta Edition on Spotify (opens in a new tab)">Spotify <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -268,7 +278,7 @@
                   </figcaption>
                 </figure>
                 <figure>
-                  <img class="release-art" src="assets/triple-entendre-joseon.jpg" alt="Triple Entendre (Down Bad) Joseon Edition cover art, showing an airplane wing over a city and river at sunset." width="800" height="800" loading="lazy">
+                  <img class="release-art" src="/assets/triple-entendre-joseon.jpg" alt="Triple Entendre (Down Bad) Joseon Edition cover art, showing an airplane wing over a city and river at sunset." width="800" height="800" loading="lazy">
                   <figcaption>
                     Triple Entendre (Down Bad) [Joseon Edition] <span class="explicit-tag">Explicit</span>
                     <a class="single-listen" href="https://open.spotify.com/track/0Q9jgnKPAg50qUL56Ec8B3?si=dc6a4d8e8fba4cba" target="_blank" rel="noopener noreferrer" aria-label="Listen to Triple Entendre (Down Bad) Joseon Edition on Spotify (opens in a new tab)">Spotify <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -276,7 +286,7 @@
                   </figcaption>
                 </figure>
                 <figure>
-                  <img class="release-art" src="assets/the-last-breath-trap-kings.jpg" alt="마지막 한숨 cover art, showing three crowns overlooking a city at sunset." width="800" height="800" loading="lazy">
+                  <img class="release-art" src="/assets/the-last-breath-trap-kings.jpg" alt="마지막 한숨 cover art, showing three crowns overlooking a city at sunset." width="800" height="800" loading="lazy">
                   <figcaption>
                     <span lang="ko">마지막 한숨</span>
                   </figcaption>
@@ -299,6 +309,41 @@
           if (event.target instanceof HTMLImageElement) event.preventDefault();
         });
       }
+
+      const filters = document.querySelector('.catalog-filters');
+      const filterButtons = filters.querySelectorAll('[data-filter]');
+      const releases = document.querySelectorAll('[data-release-type]');
+
+      function filterReleases(filter) {
+        for (const button of filterButtons) {
+          button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
+        }
+        for (const release of releases) {
+          release.hidden = filter !== 'all' && release.dataset.releaseType !== filter;
+        }
+        const selected = filters.querySelector('[aria-pressed="true"]');
+        filters.querySelector('.filter-status').textContent = `Showing: ${selected.textContent}`;
+      }
+
+      for (const button of filterButtons) {
+        button.addEventListener('click', () => filterReleases(button.dataset.filter));
+      }
+      filters.hidden = false;
+
+      function positionRelease() {
+        const anchor = document.getElementById(location.hash.slice(1));
+        if (!anchor) return;
+        const release = anchor.closest('.singles-grid figure') || anchor.closest('.release, .singles');
+        if (!release) return;
+        if (release.closest('[hidden]')) filterReleases('all');
+        const style = getComputedStyle(release);
+        const height = release.getBoundingClientRect().height
+          + parseFloat(style.scrollMarginTop) + parseFloat(style.scrollMarginBottom);
+        release.scrollIntoView({ block: height <= innerHeight ? 'center' : 'start', behavior: 'instant' });
+      }
+
+      window.addEventListener('load', positionRelease);
+      window.addEventListener('hashchange', positionRelease);
     </script>
   </body>
 </html>
