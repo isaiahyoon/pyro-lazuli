@@ -4,6 +4,8 @@
   --ink: #f0eee9;
   --muted: #c1ced9;
   --gold: #edc68b;
+  --apple-pink: #ffd0e4;
+  --number-yellow: #f5e8a4;
   --line: rgba(224, 222, 209, .2);
   --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
   --sans: "Avenir Next", Avenir, "Segoe UI", sans-serif;
@@ -215,7 +217,9 @@ h2 { margin-bottom: 1.2rem; font-size: clamp(2.7rem, 4vw, 4.2rem); line-height: 
 .catalog-page .nav-listen:hover { text-shadow: 0 0 16px rgba(169, 216, 246, .5); }
 .catalog-page a:focus-visible, .catalog-page .nav-listen:focus-visible, .catalog-page .filter-button:focus-visible { outline-color: #b8e3ff; }
 
-.contact-page { --ink: #f0e5fa; --gold: #dcbcf5; --muted: #d2bfdf; --line: rgba(220, 188, 245, .2); background: radial-gradient(ellipse at 85% 4%, rgba(111, 68, 157, .28), transparent 38rem), #17132d; }
+.artist-page { min-height: 100vh; background: linear-gradient(rgba(7, 22, 46, .74), rgba(7, 22, 46, .74)), linear-gradient(135deg, #c2e1ff 0%, #4575bb 44%, #122e69 100%); }
+
+.contact-page { --ink: #f0e5fa; --gold: #dcbcf5; --muted: #d2bfdf; --line: rgba(220, 188, 245, .2); min-height: 100vh; background: linear-gradient(125deg, #35232d 0%, #353029 18%, #30352d 34%, #243833 50%, #1e3244 66%, #292843 82%, #342641 100%); }
 .contact-page h1, .contact-page .social-link-copy strong { color: #f0e5fa; }
 .contact-page h1 em, .contact-page .site-footer span:last-child { color: var(--gold); }
 .contact-page .social-link-copy span { color: #d0c0df; }
@@ -224,6 +228,10 @@ h2 { margin-bottom: 1.2rem; font-size: clamp(2.7rem, 4vw, 4.2rem); line-height: 
 .contact-page .listen-menu-options { border-color: rgba(220, 188, 245, .45); }
 .contact-page .nav-listen:hover { text-shadow: 0 0 16px rgba(220, 188, 245, .5); }
 .contact-page a:focus-visible, .contact-page .nav-listen:focus-visible { outline-color: #e7cdfb; }
+
+a[href^="https://music.apple.com/"], a[href^="https://music.apple.com/"]:hover, .apple-choice .apple-mark, .apple-choice .listen-choice-copy small, .apple-choice .listen-choice-arrow, .apple-choice:hover .listen-choice-arrow { color: var(--apple-pink); }
+.catalog-page .track-links a[href^="https://music.apple.com/"]:hover, .catalog-page .single-listen[href^="https://music.apple.com/"]:hover { color: #ffe5f0; text-shadow: 0 0 12px rgba(255, 208, 228, .5); }
+.tracklist li::before, .name-story-number, .details-label span { color: var(--number-yellow); }
 
 @media (max-width: 800px) {
   .page-shell { width: min(100% - 40px, 1440px); }
