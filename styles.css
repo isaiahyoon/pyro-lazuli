@@ -28,9 +28,8 @@ a:focus-visible { outline: 2px solid #f4d293; outline-offset: 5px; }
 .site-header { position: relative; z-index: 5; min-height: 100px; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
 .wordmark { font-size: .79rem; font-weight: 700; letter-spacing: .22em; text-decoration: none; white-space: nowrap; }
 .wordmark span { color: var(--gold); }
-.wordmark[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: .55em; }
 nav { display: flex; align-items: center; gap: clamp(1.2rem, 3vw, 3rem); }
-nav a { position: relative; font-size: .76rem; text-decoration: none; color: #d3d9d8; transition: color .2s, text-shadow .2s; }
+nav a { position: relative; font-size: .76rem; text-decoration: none; white-space: nowrap; color: #d3d9d8; transition: color .2s, text-shadow .2s; }
 nav a:hover, nav a[aria-current="page"], .social-links a:hover { color: var(--gold); }
 nav a:not(.nav-listen)::after { position: absolute; content: ""; right: 0; bottom: -.3rem; left: 0; height: 1px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
 nav a:hover:not(.nav-listen)::after, nav a:focus-visible:not(.nav-listen)::after, nav a[aria-current="page"]::after { transform: scaleX(1); }
@@ -208,6 +207,10 @@ h2 { margin-bottom: 1.2rem; font-size: clamp(2.7rem, 4vw, 4.2rem); line-height: 
   .tracklist .track-with-links { flex-wrap: wrap; }
   .track-with-links .track-links { flex-basis: 100%; margin-left: 2.7rem; }
   .contact, .site-footer { align-items: flex-start; flex-direction: column; }
+}
+@media (max-width: 440px) {
+  .site-header { flex-wrap: wrap; gap: .3rem; padding: .75rem 0; }
+  nav { width: 100%; justify-content: space-between; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

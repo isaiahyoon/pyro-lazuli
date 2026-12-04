@@ -22,7 +22,7 @@
     <meta name="twitter:image" content="https://pyrolazuli.com/assets/social-preview.png?v=5dc12ac0">
     <meta name="twitter:image:alt" content="Isaiah Yoon in a dark suit, surrounded by fiery gold and blue light ribbons above the Atlanta skyline.">
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/styles.css?v=20261204-8">
+    <link rel="stylesheet" href="/styles.css?v=20261204-10">
     <title>Catalog | Pyro Lazuli</title>
     <script defer src="https://cloud.umami.is/script.js" data-website-id="68d9c99a-dcac-4d07-8fb2-a168ff570c01"></script>
   </head>
@@ -32,6 +32,7 @@
       <header class="site-header">
         <a class="wordmark" href="/" aria-label="Pyro Lazuli home">PYRO <span>LAZULI</span></a>
         <nav aria-label="Main navigation">
+          <a href="/">Home</a>
           <a href="/catalog/" aria-current="page">Catalog</a>
           <a href="/artist/">The artist</a>
           <a href="/contact/">Contact</a>
@@ -313,8 +314,19 @@
       const filters = document.querySelector('.catalog-filters');
       const filterButtons = filters.querySelectorAll('[data-filter]');
       const releases = document.querySelectorAll('[data-release-type]');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let filterAnimations = [];
 
-      function filterReleases(filter) {
+      function filterReleases(filter, animate = true) {
+        for (const animation of filterAnimations) animation.cancel();
+        filterAnimations = [];
+        const shouldAnimate = animate && !reducedMotion.matches && typeof Element.prototype.animate === 'function';
+        const previousPositions = new Map();
+        if (shouldAnimate) {
+          for (const release of releases) {
+            if (!release.hidden) previousPositions.set(release, release.getBoundingClientRect().top + scrollY);
+          }
+        }
         for (const button of filterButtons) {
           button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
         }
@@ -323,10 +335,36 @@
         }
         const selected = filters.querySelector('[aria-pressed="true"]');
         filters.querySelector('.filter-status').textContent = `Showing: ${selected.textContent}`;
+
+        if (shouldAnimate) {
+          let artworkIndex = 0;
+          for (const release of releases) {
+            if (release.hidden) continue;
+            const previousTop = previousPositions.get(release);
+            if (previousTop !== undefined) {
+              const distance = Math.max(-80, Math.min(80, previousTop - release.getBoundingClientRect().top - scrollY));
+              if (Math.abs(distance) > 1) {
+                filterAnimations.push(release.animate(
+                  [{ transform: `translateY(${distance}px)` }, { transform: 'translateY(0)' }],
+                  { duration: 380, easing: 'cubic-bezier(.22, 1, .36, 1)' }
+                ));
+              }
+            }
+            for (const artwork of release.querySelectorAll('.release-art')) {
+              filterAnimations.push(artwork.animate(
+                [{ opacity: 0, transform: 'translateY(14px) scale(.96)' }, { opacity: 1, transform: 'translateY(0) scale(1)' }],
+                { duration: 380, delay: Math.min(artworkIndex * 35, 175), easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'backwards' }
+              ));
+              artworkIndex++;
+            }
+          }
+        }
       }
 
       for (const button of filterButtons) {
-        button.addEventListener('click', () => filterReleases(button.dataset.filter));
+        button.addEventListener('click', () => {
+          if (button.getAttribute('aria-pressed') !== 'true') filterReleases(button.dataset.filter);
+        });
       }
       filters.hidden = false;
 
@@ -335,7 +373,7 @@
         if (!anchor) return;
         const release = anchor.closest('.singles-grid figure') || anchor.closest('.release, .singles');
         if (!release) return;
-        if (release.closest('[hidden]')) filterReleases('all');
+        if (release.closest('[hidden]')) filterReleases('all', false);
         const style = getComputedStyle(release);
         const height = release.getBoundingClientRect().height
           + parseFloat(style.scrollMarginTop) + parseFloat(style.scrollMarginBottom);
