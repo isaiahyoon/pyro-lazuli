@@ -135,6 +135,12 @@ h1 em { display: block; }
 .release, .singles, .singles-grid figure { scroll-margin-block: 2rem; }
 .release { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); align-items: start; gap: clamp(2rem, 5vw, 5rem); padding-top: 2rem; border-top: 1px solid rgba(225, 189, 129, .4); }
 .release-art { display: block; width: 100%; height: auto; border: 1px solid rgba(226, 190, 129, .25); transition: transform .4s ease, filter .4s ease, border-color .4s ease, box-shadow .4s ease; }
+.release-art.is-sorting { animation: catalog-record-sort .85s cubic-bezier(.22, 1, .36, 1) var(--sort-delay) both; }
+@keyframes catalog-record-sort {
+  0% { opacity: .55; transform: translate(var(--sort-x), 22px) rotate(var(--sort-tilt)) scale(.93); box-shadow: 0 12px 24px rgba(0, 0, 0, .5); }
+  65% { opacity: 1; transform: translateY(-5px) rotate(0) scale(1.01); box-shadow: 0 16px 30px rgba(0, 0, 0, .4); }
+  100% { opacity: 1; transform: translateY(0) rotate(0) scale(1); }
+}
 .release-art:hover, .singles-grid figure:hover .release-art { transform: scale(1.025); filter: saturate(1.1) brightness(1.05); border-color: rgba(237, 198, 139, .75); box-shadow: 0 16px 36px rgba(0, 0, 0, .32), 0 0 24px rgba(237, 198, 139, .14); }
 .tracklist h2, .singles h2 { margin: 0 0 1.5rem; color: #f0e2c7; font: 400 clamp(1.8rem, 3vw, 2.7rem)/1.2 var(--serif); }
 .tracklist-label { margin: 0 0 .5rem; color: #aab8c2; font-size: .65rem; letter-spacing: .15em; text-transform: uppercase; }
@@ -214,6 +220,7 @@ h2 { margin-bottom: 1.2rem; font-size: clamp(2.7rem, 4vw, 4.2rem); line-height: 
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .release-art.is-sorting { animation: none; }
   .listen-button, .nav-listen, .listen-choice, .listen-choice-arrow, .release-art, .scripture-reference, .track-links a, .single-listen, .social-links a, .filter-button, .page-links > a, nav a, nav a:not(.nav-listen)::after { transition: none; }
   .listen-menu-options { animation: none; }
   .listen-button:hover, .nav-listen:hover, .listen-choice:hover, .listen-choice:hover .listen-choice-arrow, .release-art:hover, .singles-grid figure:hover .release-art, .single-listen:hover, .social-links a:hover, .filter-button:hover, .page-links > a:hover { transform: none; }

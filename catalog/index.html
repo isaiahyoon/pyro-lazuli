@@ -22,7 +22,7 @@
     <meta name="twitter:image" content="https://pyrolazuli.com/assets/social-preview.png?v=5dc12ac0">
     <meta name="twitter:image:alt" content="Isaiah Yoon in a dark suit, surrounded by fiery gold and blue light ribbons above the Atlanta skyline.">
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/styles.css?v=20261204-10">
+    <link rel="stylesheet" href="/styles.css?v=20261204-12">
     <title>Catalog | Pyro Lazuli</title>
     <script defer src="https://cloud.umami.is/script.js" data-website-id="68d9c99a-dcac-4d07-8fb2-a168ff570c01"></script>
   </head>
@@ -315,18 +315,14 @@
       const filterButtons = filters.querySelectorAll('[data-filter]');
       const releases = document.querySelectorAll('[data-release-type]');
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-      let filterAnimations = [];
+      const artworkImages = document.querySelectorAll('#catalog-releases .release-art');
+      document.querySelector('#catalog-releases').addEventListener('animationend', (event) => {
+        if (event.animationName === 'catalog-record-sort') event.target.classList.remove('is-sorting');
+      });
 
       function filterReleases(filter, animate = true) {
-        for (const animation of filterAnimations) animation.cancel();
-        filterAnimations = [];
-        const shouldAnimate = animate && !reducedMotion.matches && typeof Element.prototype.animate === 'function';
-        const previousPositions = new Map();
-        if (shouldAnimate) {
-          for (const release of releases) {
-            if (!release.hidden) previousPositions.set(release, release.getBoundingClientRect().top + scrollY);
-          }
-        }
+        for (const artwork of artworkImages) artwork.classList.remove('is-sorting');
+        const shouldAnimate = animate && !reducedMotion.matches;
         for (const button of filterButtons) {
           button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
         }
@@ -337,27 +333,24 @@
         filters.querySelector('.filter-status').textContent = `Showing: ${selected.textContent}`;
 
         if (shouldAnimate) {
-          let artworkIndex = 0;
-          for (const release of releases) {
-            if (release.hidden) continue;
-            const previousTop = previousPositions.get(release);
-            if (previousTop !== undefined) {
-              const distance = Math.max(-80, Math.min(80, previousTop - release.getBoundingClientRect().top - scrollY));
-              if (Math.abs(distance) > 1) {
-                filterAnimations.push(release.animate(
-                  [{ transform: `translateY(${distance}px)` }, { transform: 'translateY(0)' }],
-                  { duration: 380, easing: 'cubic-bezier(.22, 1, .36, 1)' }
-                ));
-              }
-            }
-            for (const artwork of release.querySelectorAll('.release-art')) {
-              filterAnimations.push(artwork.animate(
-                [{ opacity: 0, transform: 'translateY(14px) scale(.96)' }, { opacity: 1, transform: 'translateY(0) scale(1)' }],
-                { duration: 380, delay: Math.min(artworkIndex * 35, 175), easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'backwards' }
-              ));
-              artworkIndex++;
-            }
+          const visibleArtwork = [...artworkImages].filter((artwork) => !artwork.closest('[hidden]'));
+          if (visibleArtwork.length) {
+            const firstCover = visibleArtwork[0].getBoundingClientRect();
+            const needed = firstCover.top - (innerHeight - Math.min(firstCover.height + 16, innerHeight * .55));
+            const available = Math.max(0, filters.getBoundingClientRect().bottom - 48);
+            if (needed > 0) window.scrollBy({ top: Math.min(needed, available), behavior: 'instant' });
           }
+
+          visibleArtwork.forEach((artwork, index) => {
+            const rect = artwork.getBoundingClientRect();
+            const direction = Math.sign(innerWidth / 2 - (rect.left + rect.width / 2));
+            const space = direction > 0 ? innerWidth - rect.right : rect.left;
+            const distance = Math.min(42, rect.width * .2, Math.max(0, space - rect.width * .04));
+            artwork.style.setProperty('--sort-x', `${direction * distance}px`);
+            artwork.style.setProperty('--sort-tilt', `${index % 2 === 0 ? -4 : 4}deg`);
+            artwork.style.setProperty('--sort-delay', `${Math.min(index * 55, 220)}ms`);
+            artwork.classList.add('is-sorting');
+          });
         }
       }
 
