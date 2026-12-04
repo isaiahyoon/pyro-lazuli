@@ -30,7 +30,7 @@
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="page-shell">
       <header class="site-header">
-        <a class="wordmark" href="#top" aria-label="Pyro Lazuli home"><span class="wordmark-pyro">PYRO</span> <span class="wordmark-lazuli">LAZULI</span></a>
+        <a class="wordmark" href="/" aria-label="Pyro Lazuli home"><span class="wordmark-pyro">PYRO</span> <span class="wordmark-lazuli">LAZULI</span></a>
         <nav aria-label="Main navigation">
           <a href="/" aria-current="page">Home</a>
           <a href="/catalog/">Catalog</a>
@@ -117,6 +117,14 @@
       </footer>
     </div>
     <script>
+      for (const link of document.querySelectorAll('.site-header a[href="/"]')) {
+        link.addEventListener('click', (event) => {
+          if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+            event.preventDefault();
+          }
+        });
+      }
+
       for (const eventName of ['contextmenu', 'dragstart']) {
         document.addEventListener(eventName, (event) => {
           if (event.target instanceof HTMLImageElement) event.preventDefault();
