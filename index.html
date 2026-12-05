@@ -22,7 +22,7 @@
     <meta name="twitter:image" content="https://pyrolazuli.com/assets/social-preview.png?v=5dc12ac0">
     <meta name="twitter:image:alt" content="Isaiah Yoon in a dark suit, surrounded by fiery gold and blue light ribbons above the Atlanta skyline.">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="styles.css?v=20261204-16">
+    <link rel="stylesheet" href="styles.css?v=20261205-24">
     <title>Pyro Lazuli | Official Artist Website</title>
     <script defer src="https://cloud.umami.is/script.js" data-website-id="68d9c99a-dcac-4d07-8fb2-a168ff570c01"></script>
   </head>
@@ -88,19 +88,64 @@
             </div>
             <p>Color, light, and the stories around the music.</p>
           </div>
-          <div class="featured-releases">
-            <figure>
-              <a href="/catalog/#album-tracklist"><img class="release-art" src="assets/joseon-marine-corps.jpg" alt="Joseon Marine Corps cover art, showing a waterfront and a Korean pavilion at sunset." width="800" height="800" loading="lazy"></a>
-              <figcaption><span class="release-type">Album</span><a href="/catalog/#album-tracklist">Joseon Marine Corps</a></figcaption>
-            </figure>
-            <figure>
-              <a href="/catalog/#musong-yun-ep-tracklist"><img class="release-art" src="assets/musong-yun-ep.jpg" alt="무송 윤씨 대사성 파 cover art, showing a tree, two plush animals, and a city skyline." width="800" height="800" loading="lazy"></a>
-              <figcaption><span class="release-type">EP</span><a href="/catalog/#musong-yun-ep-tracklist" lang="ko">무송 윤씨 대사성 파</a></figcaption>
-            </figure>
-            <figure>
-              <a href="/catalog/#ep-tracklist"><img class="release-art" src="assets/the-resurgence.jpg" alt="The Resurgence artwork, showing a flowering tree and a glowing city skyline." width="800" height="800" loading="lazy"></a>
-              <figcaption><span class="release-type">EP</span><a href="/catalog/#ep-tracklist">The Resurgence</a></figcaption>
-            </figure>
+          <div class="showcase">
+            <div class="showcase-bar">
+              <div class="showcase-label"><span>THE COLLECTION</span><span class="showcase-divider"></span><span>SCROLL TO EXPLORE</span></div>
+              <div class="showcase-controls" hidden>
+                <button type="button" class="showcase-arrow" data-direction="-1" aria-label="Scroll to previous releases" aria-controls="featured-releases">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <button type="button" class="showcase-arrow" data-direction="1" aria-label="Scroll to next releases" aria-controls="featured-releases">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+            </div>
+            <ol class="featured-releases" id="featured-releases" tabindex="0" aria-label="Browse releases in catalog order">
+              <li><a class="showcase-card" href="/catalog/#album-tracklist">
+                <span class="showcase-art"><img src="assets/joseon-marine-corps.jpg" alt="" width="800" height="800" loading="lazy"></span>
+                <span class="showcase-meta"><span class="release-type">Album</span><span class="showcase-title">Joseon Marine Corps</span></span>
+              </a></li>
+              <li><a class="showcase-card" href="/catalog/#musong-yun-ep-tracklist">
+                <span class="showcase-art"><img src="assets/musong-yun-ep.jpg" alt="" width="800" height="800" loading="lazy"></span>
+                <span class="showcase-meta"><span class="release-type">EP</span><span class="showcase-title" lang="ko">무송 윤씨 대사성 파</span></span>
+              </a></li>
+              <li><a class="showcase-card" href="/catalog/#ep-tracklist">
+                <span class="showcase-art"><img src="assets/the-resurgence.jpg" alt="" width="800" height="800" loading="lazy"></span>
+                <span class="showcase-meta"><span class="release-type">Triptych</span><span class="showcase-title">The Resurgence</span></span>
+              </a></li>
+              <li><a class="showcase-card" href="/catalog/#triple-entendre-triptych-tracklist">
+                <span class="showcase-art"><img src="assets/triple-entendre-triptych.jpg" alt="" width="768" height="768" loading="lazy"></span>
+                <span class="showcase-meta"><span class="release-type">Triptych</span><span class="showcase-title">Triple Entendre: The Triptych</span></span>
+              </a></li>
+              <li><a class="showcase-card" href="/catalog/#single-you-have-kept-me">
+                <span class="showcase-art"><img src="assets/you-have-kept-me.jpg" alt="" width="800" height="800" loading="lazy"></span>
+                <span class="showcase-meta"><span class="release-type">Single</span><span class="showcase-title">You Have Kept Me</span></span>
+              </a></li>
+              <li><a class="showcase-card" href="/catalog/#single-harbor-blues">
+                <span class="showcase-art"><img src="assets/harbor-blues.jpg" alt="" width="800" height="800" loading="lazy"></span>
+                <span class="showcase-meta"><span class="release-type">Single</span><span class="showcase-title">Harbor Blues at the Crossroads</span></span>
+              </a></li>
+              <li><a class="showcase-card" href="/catalog/#single-sanctuary">
+                <span class="showcase-art"><img src="assets/sanctuary-breathe.jpg" alt="" width="800" height="800" loading="lazy"></span>
+                <span class="showcase-meta"><span class="release-type">Single</span><span class="showcase-title">Sanctuary (Breathe)</span></span>
+              </a></li>
+              <li><a class="showcase-card" href="/catalog/#single-triple-entendre-atlanta">
+                <span class="showcase-art"><img src="assets/triple-entendre-atlanta.jpg" alt="" width="800" height="800" loading="lazy"></span>
+                <span class="showcase-meta"><span class="release-type">Single</span><span class="showcase-title">Triple Entendre (Down Bad) [Atlanta Edition]</span></span>
+              </a></li>
+              <li><a class="showcase-card" href="/catalog/#single-triple-entendre-joseon">
+                <span class="showcase-art"><img src="assets/triple-entendre-joseon.jpg" alt="" width="800" height="800" loading="lazy"></span>
+                <span class="showcase-meta"><span class="release-type">Single</span><span class="showcase-title">Triple Entendre (Down Bad) [Joseon Edition]</span></span>
+              </a></li>
+              <li><a class="showcase-card" href="/catalog/#single-last-breath">
+                <span class="showcase-art"><img src="assets/the-last-breath-trap-kings.jpg" alt="" width="768" height="768" loading="lazy"></span>
+                <span class="showcase-meta"><span class="release-type">Single</span><span class="showcase-title" lang="ko">마지막 한숨</span></span>
+              </a></li>
+              <li><a class="showcase-card" href="/catalog/#single-royal-flush">
+                <span class="showcase-art"><img src="assets/royal-flush-intermission.jpg" alt="" width="768" height="768" loading="lazy"></span>
+                <span class="showcase-meta"><span class="release-type">Single</span><span class="showcase-title">Royal Flush</span></span>
+              </a></li>
+            </ol>
           </div>
           <a class="catalog-link" href="/catalog/">View the full catalog <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </section>
@@ -130,6 +175,32 @@
           if (event.target instanceof HTMLImageElement) event.preventDefault();
         });
       }
+
+      const showcase = document.querySelector('#featured-releases');
+      const showcaseControls = document.querySelector('.showcase-controls');
+      const showcaseButtons = showcaseControls.querySelectorAll('button');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      function updateShowcaseControls() {
+        const remaining = showcase.scrollWidth - showcase.clientWidth - showcase.scrollLeft;
+        showcaseButtons[0].disabled = showcase.scrollLeft <= 1;
+        showcaseButtons[1].disabled = remaining <= 1;
+      }
+
+      for (const button of showcaseButtons) {
+        button.addEventListener('click', () => {
+          const firstCard = showcase.firstElementChild;
+          const gap = parseFloat(getComputedStyle(showcase).columnGap);
+          showcase.scrollBy({
+            left: Number(button.dataset.direction) * (firstCard.getBoundingClientRect().width + gap),
+            behavior: reducedMotion.matches ? 'instant' : 'smooth'
+          });
+        });
+      }
+      showcase.addEventListener('scroll', updateShowcaseControls, { passive: true });
+      window.addEventListener('resize', updateShowcaseControls);
+      updateShowcaseControls();
+      showcaseControls.hidden = false;
     </script>
   </body>
 </html>

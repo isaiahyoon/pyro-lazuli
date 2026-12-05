@@ -19,6 +19,7 @@ Publish the repository root to a static hosting provider and connect `pyrolazuli
 For Cloudflare Pages, the repository root is the build output directory (`.`); no build is needed. A Git-connected deployment requires the site files to be committed and pushed first. See Cloudflare's [static HTML](https://developers.cloudflare.com/pages/framework-guides/deploy-anything/) and [custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/) documentation for setup.
 
 The homepage is `index.html`; the catalog, artist, and contact pages are in `catalog/index.html`, `artist/index.html`, and `contact/index.html`. Their directory URLs work with a static server. `_redirects` preserves the old catalog URL on Cloudflare Pages. The social preview is `assets/social-preview.png`; its editable SVG source is `assets/social-preview.svg`, layered over `assets/social-preview-art.jpg`.
+Keep the homepage's Art & Sound collection in catalog order, with each card linking to its corresponding catalog anchor.
 The Atlanta image and cover artwork in `assets/` are web-sized copies of Isaiah Yoon's supplied images.
 When changing `styles.css`, update its version query in all HTML pages so returning visitors receive the new styles instead of a cached copy.
 
