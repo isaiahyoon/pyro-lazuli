@@ -1,6 +1,6 @@
 # Pyro Lazuli
 
-The official artist website for Pyro Lazuli, with a direct link to Spotify and contact information for Isaiah Yoon.
+The official artist website for Pyro Lazuli, with links to Spotify, Apple Music, YouTube, and contact information for Isaiah Yoon.
 
 ## Run locally
 
