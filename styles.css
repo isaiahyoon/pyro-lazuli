@@ -55,10 +55,12 @@ nav a:hover:not(.nav-listen)::after, nav a:focus-visible:not(.nav-listen)::after
 .listen-choice:hover { transform: translateX(3px); }
 .spotify-choice:hover { border-color: rgba(30, 215, 96, .5); background: rgba(30, 215, 96, .08); box-shadow: 0 0 20px rgba(30, 215, 96, .1); }
 .apple-choice:hover { border-color: rgba(213, 45, 145, .55); background: rgba(213, 45, 145, .08); box-shadow: 0 0 20px rgba(213, 45, 145, .12); }
+.youtube-choice:hover { border-color: rgba(255, 91, 91, .55); background: rgba(255, 91, 91, .08); box-shadow: 0 0 20px rgba(255, 91, 91, .12); }
 .listen-choice-mark { display: grid; width: 2.25rem; height: 2.25rem; flex: none; place-items: center; border-radius: 50%; }
 .listen-choice-mark svg { width: 1.15rem; height: 1.15rem; }
 .spotify-mark { background: rgba(30, 215, 96, .14); color: #1ed760; }
 .apple-mark { background: rgba(213, 45, 145, .16); color: #f06ac1; }
+.youtube-mark { background: rgba(255, 91, 91, .16); color: #ff7777; }
 .listen-choice-copy { display: grid; gap: .1rem; }
 .listen-choice-copy strong { font-size: .78rem; font-weight: 700; }
 .listen-choice-copy small { color: #aab8c2; font-size: .63rem; }
@@ -81,12 +83,13 @@ h1 em { display: block; }
 .hero-subtitle { margin: 1.9rem 0 .4rem; font-family: var(--serif); font-size: 1.35rem; }
 .hero-description { max-width: 24rem; margin-bottom: 2rem; color: var(--muted); font-size: .94rem; }
 .platform-label { margin-bottom: .65rem; color: var(--gold); font-size: .62rem; font-weight: 700; letter-spacing: .15em; }
-.hero-actions { display: grid; grid-template-columns: 1.25fr .85fr; gap: .4rem; max-width: 520px; }
+.hero-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; max-width: 520px; }
 .listen-button { display: flex; min-width: 0; min-height: 70px; flex-direction: column; align-items: center; justify-content: center; gap: .3rem; padding: .5rem .15rem; color: #fff; font-size: clamp(.6rem, .45rem + .6vw, .75rem); font-weight: 700; text-decoration: none; white-space: nowrap; background-size: 160% 160%; transition: background-position .35s ease, box-shadow .25s ease, transform .25s ease; }
 .spotify-button { background-image: linear-gradient(125deg, #0a6b30, #087d3c 55%, #064d2d); }
 .apple-music-button { background-image: linear-gradient(125deg, #b32250, #a62070 52%, #6e2da8); }
+.youtube-button { background-image: linear-gradient(125deg, #a91b24, #c1262c 55%, #741420); }
 .listen-button:hover { background-position: 100% 0; box-shadow: 0 12px 28px rgba(0, 0, 0, .32), 0 0 26px rgba(237, 198, 139, .25); transform: translateY(-4px); }
-.spotify-icon svg, .music-icon svg { display: block; width: 21px; height: 21px; }
+.spotify-icon svg, .music-icon svg, .youtube-icon svg { display: block; width: 21px; height: 21px; }
 .hero-art { position: absolute; inset: 0; display: block; padding: 0; background: #101d32; }
 .hero-art::after { position: absolute; content: ""; inset: 0; background: linear-gradient(90deg, rgba(9, 21, 40, .96) 0%, rgba(9, 21, 40, .8) 34%, rgba(9, 21, 40, .22) 70%, rgba(9, 21, 40, .08) 100%); pointer-events: none; }
 .hero-image { position: absolute; inset: 0; display: block; width: 100%; max-width: none; height: 100%; object-fit: cover; object-position: center; }
@@ -247,6 +250,7 @@ h2 { margin-bottom: 1.2rem; font-size: clamp(2.7rem, 4vw, 4.2rem); line-height: 
 .contact-page h1 em, .contact-page .site-footer span:last-child { color: var(--gold); }
 .contact-page .social-link-copy span { color: #315863; }
 .contact-page .social-links a.social-link--artist { border-color: #9acbd0; background-image: radial-gradient(ellipse at 88% 16%, rgba(255, 255, 255, .55), transparent 46%), linear-gradient(125deg, #defefc 0%, #e5f4ed 62%, #e6eff8 100%); }
+.contact-page .social-links a.social-link--youtube { border-color: #e4a6a6; background-image: radial-gradient(ellipse at 88% 16%, rgba(255, 255, 255, .55), transparent 46%), linear-gradient(125deg, #ffe1df 0%, #f9e8e4 62%, #f5e1e9 100%); }
 .contact-page .social-links a.social-link--personal { border-color: #e2c36d; background-image: radial-gradient(ellipse at 88% 16%, rgba(255, 255, 255, .55), transparent 46%), linear-gradient(125deg, #fffecf 0%, #fff8e4 54%, #fbe3e9 100%); }
 .contact-page .social-links a.social-link--email { border-color: #b7b0dc; background-image: radial-gradient(ellipse at 88% 16%, rgba(255, 255, 255, .55), transparent 46%), linear-gradient(125deg, #dcd7f7 0%, #e8e3fa 62%, #d8e0f3 100%); }
 .contact-page .social-links .arrow { color: #315863; }
@@ -278,7 +282,6 @@ a[href^="https://music.apple.com/"], a[href^="https://music.apple.com/"]:hover, 
   nav a { font-size: .65rem; }
   nav { gap: .65rem; }
   .hero-copy { padding-inline: 1.5rem; }
-  .hero-actions { grid-template-columns: 1.25fr .85fr; }
   h1 { font-size: clamp(4rem, 19vw, 5.6rem); }
   .name-story-parts { grid-template-columns: 1fr; gap: 2rem; }
   .name-story-part { padding: 0 .5rem; }
